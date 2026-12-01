@@ -4,7 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<title>Tsao De-Wei — Production AI systems</title>
+<title>Tsao De-Wei | Game designer who prototypes first</title>
+<meta name="description" content="Portfolio of game designer Tsao De-Wei: Contrabay, a strategy game built and launched solo in 66 days; motion-game prototypes at a studio; Beat Slash." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -262,7 +263,7 @@
     .card-flagship { grid-column: span 12; }
   }
   @media (min-width: 1024px) {
-    .card { grid-column: span 4; }
+    .card { grid-column: span 6; }
     .card-flagship {
       grid-column: span 12;
       min-height: 260px;
@@ -423,6 +424,19 @@
     .section-header { flex-direction: column; gap: 4px; }
     .footer-inner { flex-direction: column; align-items: flex-start; }
   }
+
+  /* ====== game designer homepage extras ====== */
+  .card-shot { display: block; margin: -4px -4px 8px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  .card-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 300ms ease; }
+  .card-shot:hover img { transform: scale(1.015); }
+  .card-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .card-cta-quiet { color: var(--muted); }
+  .card-cta-quiet:hover { color: var(--fg); }
+  .tools-intro { max-width: 640px; color: var(--fg-dim); font-size: 15px; line-height: 1.7; margin: 0 0 20px; }
+  .tools-row { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .tools-row a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); color: var(--fg); font-size: 14px; font-weight: 500; transition: border-color 120ms ease; }
+  .tools-row a:hover { border-color: var(--border-strong); }
+  .tools-row a span { color: var(--muted); font-size: 12.5px; font-weight: 400; }
 </style>
 </head>
 <body>
@@ -434,8 +448,9 @@
       </a>
       <nav>
         <ul>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#projects">Work</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="../index.html">中文</a></li>
         </ul>
       </nav>
     </div>
@@ -446,18 +461,18 @@
       <div class="container">
         <span class="hero-eyebrow">
           <span class="pulse"></span>
-          Brain &mdash; 2 months uptime
+          Game designer &middot; 4+ years at a game studio &middot; Prototypes with AI
         </span>
-        <h1 class="headline">Production AI systems, shipped from a non-engineering background.</h1>
+        <h1 class="headline">I design games, and I build a <em>playable prototype</em> first.</h1>
         <p class="subhead">
-          I drive software through agentic engineering. <strong>Brain</strong> &mdash; my private knowledge system &mdash; has run 24/7 for 2 months. Below: what I extracted from it.
+          I started as a 3D animator at a game studio and moved into game design. When I write a design doc now, I build the prototype alongside it with AI, play it myself, and hand it to the team once I know it is fun. This year I also made and launched a strategy game on my own: <strong>Contrabay</strong>.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="mcp-retrospective.html">
-            View flagship case study <span class="arrow">&rarr;</span>
+          <a class="btn btn-primary" href="#projects">
+            See the work <span class="arrow">&rarr;</span>
           </a>
-          <a class="btn btn-secondary" href="https://github.com/zx22413" target="_blank" rel="noopener">
-            GitHub <span class="arrow">&#x2197;</span>
+          <a class="btn btn-secondary" href="https://contrabay.lbdog.uk/?lang=en" target="_blank" rel="noopener">
+            Play Contrabay <span class="arrow">&#x2197;</span>
           </a>
         </div>
       </div>
@@ -467,68 +482,83 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-label">01 &mdash; Selected work</div>
-            <h2 class="section-title">Three projects that show how I think</h2>
+            <div class="section-label">01 &middot; Work</div>
+            <h2 class="section-title">Three games, from design doc to something you can play</h2>
           </div>
         </div>
 
         <div class="grid-projects">
           <article class="card card-flagship">
-            <div class="card-meta">
-              <span class="card-index">02 / Flagship</span>
-              <span class="card-flag">&#9733; Read this first</span>
-            </div>
-            <h3 class="card-title">MCP Monitoring Retrospective</h3>
-            <p class="card-desc">Assumed. Deployed. Audited. Killed. A 14-day coverage audit revealed my instrumentation caught 0.22% of traffic &mdash; so I killed my own benchmark plan and wrote up why.</p>
-            <div class="tags">
-              <span class="tag">System design</span>
-              <span class="tag">Eval</span>
-              <span class="tag">Judgment</span>
-              <span class="tag">Retrospective</span>
-            </div>
-            <a class="card-cta" href="mcp-retrospective.html">
-              Read the audit <span class="arrow">&rarr;</span>
+            <a class="card-shot" href="https://contrabay.lbdog.uk/?lang=en" target="_blank" rel="noopener">
+              <img src="../assets/contrabay/hero.jpg" alt="Contrabay's 3D table: a ship sails into the black market harbour" width="1600" height="900" />
             </a>
+            <div class="card-meta">
+              <span class="card-index">01 / Personal project &middot; Live</span>
+              <span class="card-flag">NEW</span>
+            </div>
+            <h3 class="card-title">Contrabay: shipping, smuggling and reading your rivals</h3>
+            <p class="card-desc">A four-player strategy game I took from a blank repo to launch in 66 days: rules, bot balance simulations, 3D art in Blender, UI and online rooms. It runs in the browser, and bots fill empty seats.</p>
+            <div class="tags">
+              <span class="tag">Systems design</span>
+              <span class="tag">Bot balance sims</span>
+              <span class="tag">Blender 3D</span>
+              <span class="tag">UI &amp; game feel</span>
+              <span class="tag">Launch data</span>
+            </div>
+            <div class="card-links">
+              <a class="card-cta" href="https://contrabay.lbdog.uk/?lang=en" target="_blank" rel="noopener">Play in English &#x2197;</a>
+              <a class="card-cta card-cta-quiet" href="../contrabay.html">Design story (in Chinese) <span class="arrow">&rarr;</span></a>
+            </div>
           </article>
 
           <article class="card">
             <div class="card-meta">
-              <span class="card-index">01 / Production</span>
+              <span class="card-index">02 / Studio work &middot; 2 titles shipped</span>
             </div>
-            <h3 class="card-title">Brain</h3>
-            <p class="card-desc">A production knowledge system. MCP server + Telegram bot + hybrid search (FTS5 &times; vector). Forgetting via heat decay. Three-tier storage. 2 months continuous uptime.</p>
+            <h3 class="card-title">Motion games: prototype first, then lock the design</h3>
+            <p class="card-desc">Games played with a six-axis wristband. I write the design doc, build a Unity prototype with AI to test the feel, and only then finalise the doc and hand it to engineering.</p>
             <div class="tags">
-              <span class="tag">MCP</span>
-              <span class="tag">FTS5</span>
-              <span class="tag">RAG</span>
-              <span class="tag">2mo uptime</span>
+              <span class="tag">Design docs</span>
+              <span class="tag">Unity prototypes</span>
+              <span class="tag">Engineering handoff</span>
             </div>
-            <span class="card-cta">Architecture write-up <span class="arrow">&rarr;</span></span>
+            <a class="card-cta" href="../motion-games.html">How I work (in Chinese) <span class="arrow">&rarr;</span></a>
           </article>
 
           <article class="card">
             <div class="card-meta">
-              <span class="card-index">03 / Open source</span>
+              <span class="card-index">03 / Personal prototype</span>
             </div>
-            <h3 class="card-title">OSS extracts (5 modules)</h3>
-            <p class="card-desc">Battle-tested layers pulled out of Brain. Each shipped as its own repo with paranoia .gitignore, CI on day one, and a runnable example.</p>
+            <h3 class="card-title">Beat Slash: a rhythm slasher you play with a wristband</h3>
+            <p class="card-desc">The only way to know if slashing at notes feels good is to try it. I went from research to a playable wristband prototype in about a week.</p>
             <div class="tags">
-              <span class="tag">forget-rag</span>
-              <span class="tag">mcp-fts5-starter</span>
-              <span class="tag">smart-restart</span>
-              <span class="tag">+2</span>
+              <span class="tag">Motion controls</span>
+              <span class="tag">Rapid prototyping</span>
             </div>
-            <span class="card-cta">Browse repos <span class="arrow">&rarr;</span></span>
+            <a class="card-cta" href="../beat-slash.html">Dev story (in Chinese) <span class="arrow">&rarr;</span></a>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div class="building">
-          <span class="building-icon">&#128049;</span>
-          <span class="building-text">
-            <strong>Currently building:</strong> <em>Bibo &mdash; companion AI assistant</em>
-          </span>
-          <span class="phase-pill">Phase 1</span>
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-label">02 &middot; About</div>
+            <h2 class="section-title">How I got here</h2>
+          </div>
         </div>
+        <p class="tools-intro">
+          I joined a game studio in 2022 as a 3D animator (Maya, After Effects, Unity), moved into game design in 2023, and led a four-person visual team for a year. I design the core play of motion games such as baseball, curling, tennis and golf. I am based in Taipei and open to remote work.
+        </p>
+        <p class="tools-intro">
+          I can build prototypes alone because of an AI workflow I put together for myself. These are tools that came out of it:
+        </p>
+        <ul class="tools-row">
+          <li><a href="mcp-retrospective.html">MCP monitoring retrospective<span>A 14-day audit of my own tool</span></a></li>
+          <li><a href="https://github.com/zx22413" target="_blank" rel="noopener">GitHub<span>Open-source tools on PyPI</span></a></li>
+        </ul>
       </div>
     </section>
   </main>
