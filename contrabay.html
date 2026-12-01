@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>暗潮商戰 Contrabay：66 天，從資料面板做到上線 | 曹德偉</title>
+<meta name="description" content="一個人帶著 AI，66 天把四人策略遊戲從原型做到上線：規則、平衡模擬、3D 美術、介面與上線數據。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #08090a;
+    --bg-elev: #101113;
+    --bg-elev-2: #16181c;
+    --border: #1f2126;
+    --border-strong: #2a2d33;
+    --fg: #f7f8f8;
+    --fg-dim: #c7c9d1;
+    --muted: #8a8f98;
+    --muted-2: #5c6068;
+    --accent: #5e6ad2;
+    --accent-hi: #8b95e8;
+    --accent-soft: rgba(94, 106, 210, 0.14);
+    --accent-glow: rgba(94, 106, 210, 0.32);
+    --success: #4cb782;
+    --warn: #d4a24c;
+    --danger: #d4584c;
+
+    --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Source Serif 4", "Iowan Old Style", "Apple Garamond", Baskerville, "Times New Roman", "Droid Serif", Times, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.005em;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+  .container-narrow {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+
+  /* ====== header ====== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(8, 9, 10, 0.72);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .brand {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-glow);
+  }
+  nav ul {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  nav a {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--muted);
+    border-radius: var(--radius-sm);
+    transition: color 120ms ease, background 120ms ease;
+  }
+  nav a:hover { color: var(--fg); background: var(--bg-elev); }
+
+  /* ====== hero ====== */
+  .article-hero {
+    padding: clamp(64px, 11vw, 112px) 0 clamp(40px, 6vw, 64px);
+    border-bottom: 1px solid var(--border);
+  }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .meta-row .sep {
+    width: 4px; height: 4px;
+    background: var(--muted-2);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .meta-tag {
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  h1.article-title {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(34px, 5.6vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+    margin: 0 0 30px;
+    color: var(--fg);
+    max-width: 22ch;
+  }
+  .article-deck {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(19px, 2.6vw, 24px);
+    line-height: 1.5;
+    color: var(--fg-dim);
+    max-width: 34ch;
+    margin: 0 0 32px;
+  }
+  .article-deck strong {
+    font-style: normal;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  .stats-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 28px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-cell {
+    flex: 1 1 140px;
+    padding: 14px 18px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-cell .v {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+  }
+  .stat-cell .l {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ====== TLDR box ====== */
+  .tldr {
+    margin: 48px auto 0;
+    max-width: 720px;
+    padding: 24px 28px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+  }
+  .tldr-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .tldr ul {
+    margin: 0; padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tldr li {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--fg-dim);
+    position: relative;
+    padding-left: 17px;
+  }
+  .tldr li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .tldr li strong { color: var(--fg); font-weight: 500; }
+
+  /* ====== article body ====== */
+  article {
+    padding: clamp(48px, 7vw, 80px) 0 clamp(48px, 8vw, 80px);
+  }
+  .prose {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--fg-dim);
+    max-width: 65ch;
+    margin: 0 auto;
+  }
+  .prose > * + * { margin-top: 1em; }
+  .prose h2 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(22px, 3vw, 28px);
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin: 56px 0 18px;
+    line-height: 1.2;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .prose h2 .step-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    background: var(--accent-soft);
+    padding: 4px 9px;
+    border-radius: 4px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .prose p { margin: 0 0 1.1em; }
+  .prose em { font-style: italic; color: var(--fg); }
+  .prose strong {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--fg);
+    font-style: normal;
+  }
+
+  /* ====== full-bleed ====== */
+  .full-bleed {
+    margin: 48px auto;
+    max-width: 980px;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+
+  /* ====== philosophy split ====== */
+  .split-block {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .split-caption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(18px, 2.4vw, 22px);
+    line-height: 1.5;
+    color: var(--fg);
+    text-align: center;
+    max-width: 30ch;
+    margin: 0 auto 32px;
+  }
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 680px) {
+    .split-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .split-col {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .split-col.machine { background: rgba(255,255,255,0.015); }
+  .split-col.human {
+    background: var(--accent-soft);
+    border-color: rgba(94, 106, 210, 0.3);
+  }
+  .split-head {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .split-col.machine .split-head { color: var(--muted); }
+  .split-col.human .split-head { color: var(--accent-hi); }
+  .split-list {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .split-list li {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--fg-dim);
+    padding-left: 16px;
+    position: relative;
+  }
+  .split-list li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 8px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+  }
+  .split-col.machine .split-list li::before { background: var(--muted-2); }
+  .split-col.human .split-list li::before { background: var(--accent); }
+  .split-col.human .split-list li { color: var(--fg); }
+
+  /* ====== stations ====== */
+  .stations {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .station {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 22px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .station:last-child { border-bottom: none; }
+  .station-n {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .station-t {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    margin: 6px 0 8px;
+  }
+  .station-b {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--fg-dim);
+    margin: 0;
+  }
+  .station-gate {
+    margin-top: 10px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--accent-hi);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .station-gate .g {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  /* ====== video ====== */
+  .video-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #000;
+  }
+  .video-ratio {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+  }
+  .video-ratio iframe,
+  .video-ratio video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+    background: #000;
+    object-fit: contain;
+  }
+  .video-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    padding: 24px;
+    background: #000;
+  }
+  /* 類別選擇器的 display:flex 會蓋過 [hidden] 的 display:none，
+     必須顯式讓 hidden 生效，否則 fallback 會永遠蓋在影片上（先前播不出來的真正原因）。 */
+  .video-fallback[hidden] { display: none; }
+  .video-fallback p {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .video-fallback a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    transition: background 120ms ease;
+  }
+  .video-fallback a:hover { background: #6c78dc; }
+  .video-cap {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  /* ====== claims ====== */
+  .claims {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 1.5em 0;
+  }
+  .claim {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    padding: 20px 22px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    align-items: baseline;
+  }
+  .claim-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--success);
+    letter-spacing: 0.1em;
+    background: rgba(76, 183, 130, 0.1);
+    border: 1px solid rgba(76, 183, 130, 0.25);
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    align-self: start;
+    margin-top: 3px;
+  }
+  .claim-body {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--fg-dim);
+  }
+  .claim-body strong {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: 500;
+    color: var(--fg);
+    display: block;
+    margin-bottom: 4px;
+    letter-spacing: -0.005em;
+  }
+  .claim-body em { font-style: italic; color: var(--muted); }
+
+  /* ====== hiring callout ====== */
+  .hiring {
+    margin: 64px auto 24px;
+    max-width: 720px;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+  .hiring-inner {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-lg);
+    padding: clamp(28px, 4vw, 40px) clamp(24px, 4vw, 36px);
+  }
+  .hiring-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .hiring-hook {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(18px, 2.4vw, 21px);
+    line-height: 1.5;
+    color: var(--fg);
+    margin: 0 0 1.2em;
+  }
+  .hiring-body {
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: var(--fg-dim);
+    margin: 0 0 1.2em;
+  }
+  .hiring-body strong {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--fg);
+    font-style: normal;
+  }
+  .hiring-pull {
+    margin: 1.4em 0;
+    padding: 14px 20px;
+    background: rgba(94, 106, 210, 0.06);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--fg);
+  }
+  .hiring-pull em {
+    font-style: normal;
+    color: var(--accent-hi);
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+  .hiring-rule {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 1.8em 0 1em;
+  }
+  .hiring-contact {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .hiring-contact a { color: var(--accent); transition: color 120ms ease; }
+  .hiring-contact a:hover { color: var(--accent-hi); }
+
+  /* ====== footer ====== */
+  .article-footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0 56px;
+    margin-top: 24px;
+  }
+  .footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .footer-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    transition: color 120ms ease;
+  }
+  .footer-actions a:hover { color: var(--fg); }
+  .footer-actions a.primary { color: var(--accent); }
+  .footer-actions a.primary:hover { color: var(--accent-hi); }
+
+  /* ====== contrabay page extras ====== */
+  .play-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--border-strong);
+    color: var(--fg-dim);
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .btn:hover { color: var(--fg); border-color: var(--muted-2); background: var(--bg-elev); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #6c78dc; }
+
+  .shot {
+    max-width: 1080px;
+    margin: 40px auto;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+  .shot a { display: block; }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+  }
+  .shot.narrow { max-width: 800px; }
+  .shot figcaption {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .shot .wide-hint { display: none; }
+  @media (max-width: 680px) {
+    .shot .wide-hint { display: inline; }
+  }
+
+  .funnel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 28px 0;
+  }
+  .funnel div {
+    background: var(--bg-elev);
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .funnel .v { font-size: 26px; font-weight: 600; color: var(--fg); letter-spacing: -0.02em; }
+  .funnel .l { font-size: 12.5px; color: var(--muted); }
+  .funnel .l b { color: var(--warn); font-weight: 500; }
+
+  /* the shared .prose has no side padding, so text touches the screen edge on phones */
+  .prose { padding: 0 clamp(20px, 5vw, 40px); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        曹德偉
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html#projects">作品</a></li>
+          <li><a href="about.html">關於</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="article-hero">
+    <div class="container-narrow">
+      <div class="meta-row">
+        <span class="meta-tag">遊戲設計</span>
+        <span>原型到上線</span>
+        <span class="sep"></span>
+        <span>2026-09 &ndash; 2026-12</span>
+      </div>
+      <h1 class="article-title">暗潮商戰 Contrabay：66 天，從一張資料面板做到上線</h1>
+      <p class="article-deck">
+        四個人比誰最會跑船、走私、猜對手的心思。規則、平衡、3D 美術、介面和連線都是我一個人帶著 AI 做的，網頁打開就能玩。
+      </p>
+      <div class="stats-strip">
+        <div class="stat-cell"><span class="v">66 天</span><span class="l">第一行到 V0.8 上線</span></div>
+        <div class="stat-cell"><span class="v">5 版規則</span><span class="l">V0.1 改到 V0.8</span></div>
+        <div class="stat-cell"><span class="v">52 份</span><span class="l">Bot 平衡模擬報告</span></div>
+        <div class="stat-cell"><span class="v">68 個</span><span class="l">自己做的 3D 模型</span></div>
+      </div>
+      <div class="play-row">
+        <a class="btn primary" href="https://contrabay.lbdog.uk" target="_blank" rel="noopener">直接玩 <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="https://github.com/zx22413/black-market-guild/blob/main/docs/retrospective/2026-12-contrabay-retrospective.md" target="_blank" rel="noopener">完整回顧</a>
+        <a class="btn" href="https://github.com/zx22413/black-market-guild" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <figure class="shot">
+    <img src="assets/contrabay/hero.jpg" alt="暗潮商戰的 3D 桌面：船駛進黑市所在的巴扎港" width="1600" height="900" />
+  </figure>
+
+  <section>
+    <div class="container-narrow">
+      <div class="tldr">
+        <div class="tldr-label">TL;DR</div>
+        <ul>
+          <li>程式交給 AI 寫，我決定規則、畫面和什麼才算做對，最後由我驗收。</li>
+          <li>每次改規則，先用 Bot 跑幾千局比較方案，再對照真人試玩的回饋。</li>
+          <li>船、島、建築都是我在 Blender 做的，參考真實的船型和地形，再學遊戲美術怎麼誇張。</li>
+          <li>上線後看統計，發現玩家多半在第一回合就離開，下一款會從這裡改起。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <article>
+    <div class="prose">
+      <h2><span class="step-num">01</span> 第二天就把面板換成 3D 桌面</h2>
+      <p>
+        第一版做一天就能跑完整局，可是畫面是一整面的字，沒有玩桌遊的氣氛。看著一堆數字不會緊張，也不會在意誰的船沉了，連我自己都玩不下去。
+      </p>
+      <p>
+        所以第二天我做了一張 3D 桌面。黑市港在中間，四座玩家的島圍著它，自己的島離鏡頭最近，船從自己的島開去黑市，一看就懂。這個擺法一直用到現在。
+      </p>
+    </div>
+    <figure class="shot">
+      <a href="assets/contrabay/01-panel-to-3d.jpg" target="_blank" rel="noopener"><img src="assets/contrabay/01-panel-to-3d.jpg" alt="9/28 資料面板、9/29 第一張 3D 桌面、12/1 現在" loading="lazy" /></a>
+      <figcaption>9/28 資料面板 → 9/29 第一張 3D 桌面 → 12/1 現在<span class="wide-hint">（點圖看大圖）</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2><span class="step-num">02</span> 調數值沒用，就改結構</h2>
+      <p>
+        V0.6 試玩後，大家的回饋是「互動都集中在擲骰」「合資很難懂、節奏很慢」。Bot 模擬的結果也差不多：合資只比自己出船多 25 G，資產還有固定的必蓋開局，其中一棟被選的比例是 99.8%。
+      </p>
+      <p>
+        我調了幾次數值，每次都只是換成另一棟必蓋。於是我改從結構下手，把幾個方案做成原型，跑了 17 輪模擬比較。最後拿掉合資，改成各島生產材料、黑市價格依到港量漲跌，每回合要做的決定從最多 7 個降到 3 個。
+      </p>
+      <p>
+        新規則我先用最陽春的面板版跑通，確定沒問題，三天後才搬回 3D 桌面。
+      </p>
+    </div>
+    <figure class="shot">
+      <a href="assets/contrabay/06-v07-panel-first.jpg" target="_blank" rel="noopener"><img src="assets/contrabay/06-v07-panel-first.jpg" alt="10/12 面板版、10/15 搬回 3D 桌面" loading="lazy" /></a>
+      <figcaption>10/12 先用面板跑通新規則 → 10/15 搬回 3D 桌面</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2><span class="step-num">03</span> 一次只看一件事</h2>
+      <p>
+        一艘船的結果要依序算進護衛、海盜、天氣和島的加減。舊版是全部同時發生，畫面很熱鬧，看完卻還是不知道自己的船為什麼沉了。
+      </p>
+      <p>
+        我去拆了 Balatro 的計分畫面，改成一步一步來：骰子從起始的點數開始，每算進一個加減就停一下，旁邊一直留著 1～6 的刻度。每個角色只做一個動作，海盜開一砲，骰子減 1；護衛擋到船前面，骰子加 1。玩家看著動畫，就學會了規則。
+      </p>
+      <p>
+        第一次試做時，骰子在船上，說明卻在右邊的面板，眼睛不知道要看哪裡。後來我把骰子、算式、誰出的手、結果全部收進船上方的一張小卡。之後每個畫面都照這個規矩：同一刻的資訊只放在一個地方。
+      </p>
+    </div>
+    <figure class="shot narrow">
+      <img src="assets/contrabay/beat-tag.jpg" alt="船上方的小卡集中顯示骰子、加減與結果" loading="lazy" />
+      <figcaption>一艘船的結算，資訊都在船上方的小卡裡</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2><span class="step-num">04</span> 模型：先找真的東西，再學遊戲怎麼誇張</h2>
+      <p>
+        一開始我拿免費的 Kenney 海盜素材包當基準，照它的色表和上亮下暗的漸層做自己的模型，讓新舊模型看起來是同一套。可是自己拼出來的東西，拉近看還是一堆方塊。
+      </p>
+      <p>
+        後來我固定找兩種參考。一種是真的東西，像博物館的船模、歷史船圖、海岸照片，告訴我它本來長什麼樣、結構怎麼運作。另一種是遊戲美術，像 For the King 和 Sketchfab 上的風格化模型，告訴我哪裡該誇張、哪裡該省略。只參考其中一種的話，做出來不是像說明圖，就是像隨便捏的玩具。
+      </p>
+      <p>
+        五艘船借了 TF2 的做法：顏色用來分「是誰的船」，輪廓用來分「是哪一種船」。每艘只靠一個特徵辨認，原型都是真的船，單桅方帆船、地中海的 xebec、荷蘭 fluyt、三列槳戰船，外加一艘破帆的鬼船。巨鯨號前後做了四版，從中式帆船改到荷蘭 fluyt，原因是中式那版太像觀光紀念品，而 fluyt 剛好是 17 世紀海上貿易真的在用的大貨船。
+      </p>
+    </div>
+    <figure class="shot">
+      <a href="assets/contrabay/gambler-sheet.jpg" target="_blank" rel="noopener"><img src="assets/contrabay/gambler-sheet.jpg" alt="孤注號設計稿：地中海 xebec 的 Blender 粗模，標出每一處修邊與配色" loading="lazy" /></a>
+      <figcaption>孤注號的設計稿：用 Blender 粗模渲染，標好每一處修邊和配色，我確認後才開始建模</figcaption>
+    </figure>
+    <div class="prose">
+      <p>
+        島的問題比較難說清楚。我先把「為什麼看起來像 AI 直接生成的島」一條一條寫下來：圓餅加上隨機起伏的地形、每座島同一個形狀只換顏色、建築是擺在地上的道具，不是長在地上。接著找了 Bad North、Islanders、Townscaper 看別人怎麼處理懸崖、沙灘和建築的接法。
+      </p>
+      <p>
+        每座島我都先在 Blender 做粗模，和現在的島並排，從俯視、斜看、近景比較，改到滿意才換進遊戲。海盜灣改了 6 版，黑市所在的巴扎港先試 A、B、C 三個方向，選定之後又改了 4 版。
+      </p>
+    </div>
+    <figure class="shot narrow">
+      <a href="assets/contrabay/market-sheet.jpg" target="_blank" rel="noopener"><img src="assets/contrabay/market-sheet.jpg" alt="巴扎港設計稿：左邊是舊的市集島，右邊是 Blender 粗模的小鎮" loading="lazy" /></a>
+      <figcaption>巴扎港的設計稿（第 4 版）：左邊是原本的島，右邊是 Blender 粗模</figcaption>
+    </figure>
+    <div class="prose">
+      <p>
+        每座島的輪廓，我參考 17 世紀荷蘭航海圖上的海岸側影。那是水手從海上辨認島嶼用的剪影，每座島都有自己的天際線。燈塔島照英吉利海峽的白堊海崖做，走私港用的是巨人堤道那種玄武岩柱。
+      </p>
+    </div>
+    <figure class="shot">
+      <a href="assets/contrabay/03-islands-three-steps.jpg" target="_blank" rel="noopener"><img src="assets/contrabay/03-islands-three-steps.jpg" alt="同一個鏡頭的三個版本：程式拼的島、Blender 島基、巴扎港小鎮" loading="lazy" /></a>
+      <figcaption>同一局、同一個鏡頭：11/6 程式拼的島 → 11/8 Blender 島基 → 巴扎港改成小鎮<span class="wide-hint">（點圖看大圖）</span></figcaption>
+    </figure>
+    <div class="prose">
+      <p>
+        做的過程中被我退件的地方，我都寫成規則留下來。每條邊都要修邊，而且顏色要跟旁邊有對比，不然修了也看不出來。零件的接縫要像長出來的，不能直接貼上去。船開了技能、島蓋了建築，模型本身就要跟著變，不能只多一個標記。
+      </p>
+    </div>
+    <figure class="shot">
+      <a href="assets/contrabay/05-buildings-before-after.jpg" target="_blank" rel="noopener"><img src="assets/contrabay/05-buildings-before-after.jpg" alt="9/30 方塊堆疊的建築與 V0.8 的修船廠" loading="lazy" /></a>
+      <figcaption>9/30 第一批建築 → V0.8 的修船廠</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2><span class="step-num">05</span> 介面：從桌遊道具到卡牌桌遊</h2>
+      <p>
+        介面一開始的方向是實體桌遊的道具：會被拿起來、翻開、蓋章的東西才有外形，像卡牌、紙條、錢幣、封蠟。我參考 For the King 的物件感，但海的顏色維持自己的青綠色；字體選了霞鶩文楷，紙紋用 CC0 的真實掃描。第一版樣張被我自己說有「AI 味」，我把原因寫成五條，其中最重要的是同一套配方套在每個元件上，只換形狀。
+      </p>
+      <p>
+        做到 V0.7，木板、羊皮紙、圖釘、繩子到處都是，畫面太吵，我就全部收成卡牌桌遊的樣子：3D 桌面是版圖，拿在手上做決定的都是卡牌。
+      </p>
+      <p>
+        可是材質都有了，介面看起來還是扁的。我在 Game UI Database 比了九款遊戲，包括 Hearthstone、Hades、Anno 1800、Civilization VI、Sea of Thieves、Balatro，最後發現問題出在形狀和光影，跟材質無關。所以我沒有再加新材質，而是讓面板有斜面和厚度、在木框上刻凹槽、讓按鈕按下去會陷進去。每一層只准有一個招牌裝飾，常駐的列只有底欄兩端有黃銅端蓋，免得又變吵。
+      </p>
+      <p>
+        道具也要有用處。每種物件在整個遊戲裡只代表一件事：書是規則，封蠟是只有你知道的決定，吊牌是價格。規則面板因此做成一本航海手冊，書籤就是章節。天秤和燈籠我想過，但它們表達的事已經有別的東西在表達，最後沒放。
+      </p>
+    </div>
+    <figure class="shot narrow">
+      <img src="assets/contrabay/rulebook.jpg" alt="規則面板做成航海手冊，書籤就是章節" loading="lazy" />
+      <figcaption>規則書做成航海手冊</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2><span class="step-num">06</span> 上線之後，數據說問題在入口</h2>
+      <p>
+        遊戲上線後，我在 itch.io、巴哈姆特、Facebook 社團和 Dcard 發文，也用自己做的匿名統計看玩家在哪裡離開。
+      </p>
+      <div class="funnel">
+        <div><span class="v">214</span><span class="l">進站</span></div>
+        <div><span class="v">61</span><span class="l">開始對局（29%）</span></div>
+        <div><span class="v">9</span><span class="l">打完一局（<b>約 4%</b>）</span></div>
+      </div>
+      <p>
+        中途離開的人有一半在第 1 回合就走了，最常卡在第一個決定。打完一局的 9 個人卻總共又開了 12 局，所以玩法本身留得住人，卡住的是入口。
+      </p>
+      <p>
+        下一款我會先做單人模式，讓第一個決定簡單到不用想，也會更早給別人玩。
+      </p>
+    </div>
+  </article>
+
+  <section class="hiring">
+    <div class="hiring-inner">
+      <div class="hiring-eyebrow">如果你正在徵人 &middot; If you're hiring</div>
+      <p class="hiring-hook">
+        我在遊戲公司待了四年多，從動畫師做到企劃。<br />
+        這兩年我開始自己把企劃做成原型，玩過、確定好玩，才交給團隊。
+      </p>
+      <p class="hiring-body">
+        《暗潮商戰》是我一個人從頭做到上線的作品。在公司，我也用同樣的方式寫體感遊戲的企劃書、自己做原型，驗證過才交給 RD。
+      </p>
+      <div class="hiring-pull">
+        如果你的團隊需要一個能自己做原型、也顧得了畫面的遊戲設計者，歡迎找我聊。
+      </div>
+      <hr class="hiring-rule" />
+      <div class="hiring-contact">
+        <a href="mailto:zx2241384@gmail.com">zx2241384@gmail.com</a> &middot; 開放遠端 / 台北
+      </div>
+    </div>
+  </section>
+
+  <footer class="article-footer">
+    <div class="container-narrow footer-actions">
+      <a href="index.html">&larr; 回作品集</a>
+      <a class="primary" href="beat-slash.html">下一個：Beat Slash，戴上裝置就能玩 &rarr;</a>
+    </div>
+  </footer>
+</body>
+</html>

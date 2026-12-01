@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>體感遊戲系列：先做原型，再定版企劃 | 曹德偉</title>
+<meta name="description" content="遊戲企劃曹德偉在公司的做法：替體感遊戲寫企劃書時，先用 AI 做出 Unity 原型試玩，驗證後才定版交給 RD。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #08090a;
+    --bg-elev: #101113;
+    --bg-elev-2: #16181c;
+    --border: #1f2126;
+    --border-strong: #2a2d33;
+    --fg: #f7f8f8;
+    --fg-dim: #c7c9d1;
+    --muted: #8a8f98;
+    --muted-2: #5c6068;
+    --accent: #5e6ad2;
+    --accent-hi: #8b95e8;
+    --accent-soft: rgba(94, 106, 210, 0.14);
+    --accent-glow: rgba(94, 106, 210, 0.32);
+    --success: #4cb782;
+    --warn: #d4a24c;
+    --danger: #d4584c;
+
+    --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Source Serif 4", "Iowan Old Style", "Apple Garamond", Baskerville, "Times New Roman", "Droid Serif", Times, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.005em;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+  .container-narrow {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+
+  /* ====== header ====== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(8, 9, 10, 0.72);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .brand {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-glow);
+  }
+  nav ul {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  nav a {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--muted);
+    border-radius: var(--radius-sm);
+    transition: color 120ms ease, background 120ms ease;
+  }
+  nav a:hover { color: var(--fg); background: var(--bg-elev); }
+
+  /* ====== hero ====== */
+  .article-hero {
+    padding: clamp(64px, 11vw, 112px) 0 clamp(40px, 6vw, 64px);
+    border-bottom: 1px solid var(--border);
+  }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .meta-row .sep {
+    width: 4px; height: 4px;
+    background: var(--muted-2);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .meta-tag {
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  h1.article-title {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(34px, 5.6vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+    margin: 0 0 30px;
+    color: var(--fg);
+    max-width: 22ch;
+  }
+  .article-deck {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(19px, 2.6vw, 24px);
+    line-height: 1.5;
+    color: var(--fg-dim);
+    max-width: 34ch;
+    margin: 0 0 32px;
+  }
+  .article-deck strong {
+    font-style: normal;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  .stats-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 28px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-cell {
+    flex: 1 1 140px;
+    padding: 14px 18px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-cell .v {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+  }
+  .stat-cell .l {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ====== TLDR box ====== */
+  .tldr {
+    margin: 48px auto 0;
+    max-width: 720px;
+    padding: 24px 28px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+  }
+  .tldr-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .tldr ul {
+    margin: 0; padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tldr li {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--fg-dim);
+    position: relative;
+    padding-left: 17px;
+  }
+  .tldr li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .tldr li strong { color: var(--fg); font-weight: 500; }
+
+  /* ====== article body ====== */
+  article {
+    padding: clamp(48px, 7vw, 80px) 0 clamp(48px, 8vw, 80px);
+  }
+  .prose {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--fg-dim);
+    max-width: 65ch;
+    margin: 0 auto;
+  }
+  .prose > * + * { margin-top: 1em; }
+  .prose h2 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(22px, 3vw, 28px);
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin: 56px 0 18px;
+    line-height: 1.2;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .prose h2 .step-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    background: var(--accent-soft);
+    padding: 4px 9px;
+    border-radius: 4px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .prose p { margin: 0 0 1.1em; }
+  .prose em { font-style: italic; color: var(--fg); }
+  .prose strong {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--fg);
+    font-style: normal;
+  }
+
+  /* ====== full-bleed ====== */
+  .full-bleed {
+    margin: 48px auto;
+    max-width: 980px;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+
+  /* ====== philosophy split ====== */
+  .split-block {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .split-caption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(18px, 2.4vw, 22px);
+    line-height: 1.5;
+    color: var(--fg);
+    text-align: center;
+    max-width: 30ch;
+    margin: 0 auto 32px;
+  }
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 680px) {
+    .split-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .split-col {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .split-col.machine { background: rgba(255,255,255,0.015); }
+  .split-col.human {
+    background: var(--accent-soft);
+    border-color: rgba(94, 106, 210, 0.3);
+  }
+  .split-head {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .split-col.machine .split-head { color: var(--muted); }
+  .split-col.human .split-head { color: var(--accent-hi); }
+  .split-list {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .split-list li {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--fg-dim);
+    padding-left: 16px;
+    position: relative;
+  }
+  .split-list li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 8px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+  }
+  .split-col.machine .split-list li::before { background: var(--muted-2); }
+  .split-col.human .split-list li::before { background: var(--accent); }
+  .split-col.human .split-list li { color: var(--fg); }
+
+  /* ====== stations ====== */
+  .stations {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .station {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 22px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .station:last-child { border-bottom: none; }
+  .station-n {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .station-t {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    margin: 6px 0 8px;
+  }
+  .station-b {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--fg-dim);
+    margin: 0;
+  }
+  .station-gate {
+    margin-top: 10px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--accent-hi);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .station-gate .g {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  /* ====== video ====== */
+  .video-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #000;
+  }
+  .video-ratio {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+  }
+  .video-ratio iframe,
+  .video-ratio video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+    background: #000;
+    object-fit: contain;
+  }
+  .video-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    padding: 24px;
+    background: #000;
+  }
+  /* 類別選擇器的 display:flex 會蓋過 [hidden] 的 display:none，
+     必須顯式讓 hidden 生效，否則 fallback 會永遠蓋在影片上（先前播不出來的真正原因）。 */
+  .video-fallback[hidden] { display: none; }
+  .video-fallback p {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .video-fallback a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    transition: background 120ms ease;
+  }
+  .video-fallback a:hover { background: #6c78dc; }
+  .video-cap {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  /* ====== claims ====== */
+  .claims {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 1.5em 0;
+  }
+  .claim {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    padding: 20px 22px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    align-items: baseline;
+  }
+  .claim-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--success);
+    letter-spacing: 0.1em;
+    background: rgba(76, 183, 130, 0.1);
+    border: 1px solid rgba(76, 183, 130, 0.25);
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    align-self: start;
+    margin-top: 3px;
+  }
+  .claim-body {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--fg-dim);
+  }
+  .claim-body strong {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: 500;
+    color: var(--fg);
+    display: block;
+    margin-bottom: 4px;
+    letter-spacing: -0.005em;
+  }
+  .claim-body em { font-style: italic; color: var(--muted); }
+
+  /* ====== hiring callout ====== */
+  .hiring {
+    margin: 64px auto 24px;
+    max-width: 720px;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+  .hiring-inner {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-lg);
+    padding: clamp(28px, 4vw, 40px) clamp(24px, 4vw, 36px);
+  }
+  .hiring-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .hiring-hook {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(18px, 2.4vw, 21px);
+    line-height: 1.5;
+    color: var(--fg);
+    margin: 0 0 1.2em;
+  }
+  .hiring-body {
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: var(--fg-dim);
+    margin: 0 0 1.2em;
+  }
+  .hiring-body strong {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--fg);
+    font-style: normal;
+  }
+  .hiring-pull {
+    margin: 1.4em 0;
+    padding: 14px 20px;
+    background: rgba(94, 106, 210, 0.06);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--fg);
+  }
+  .hiring-pull em {
+    font-style: normal;
+    color: var(--accent-hi);
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+  .hiring-rule {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 1.8em 0 1em;
+  }
+  .hiring-contact {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .hiring-contact a { color: var(--accent); transition: color 120ms ease; }
+  .hiring-contact a:hover { color: var(--accent-hi); }
+
+  /* ====== footer ====== */
+  .article-footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0 56px;
+    margin-top: 24px;
+  }
+  .footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .footer-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    transition: color 120ms ease;
+  }
+  .footer-actions a:hover { color: var(--fg); }
+  .footer-actions a.primary { color: var(--accent); }
+  .footer-actions a.primary:hover { color: var(--accent-hi); }
+
+  /* ====== contrabay page extras ====== */
+  .play-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--border-strong);
+    color: var(--fg-dim);
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .btn:hover { color: var(--fg); border-color: var(--muted-2); background: var(--bg-elev); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #6c78dc; }
+
+  .shot {
+    max-width: 1080px;
+    margin: 40px auto;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+  .shot a { display: block; }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+  }
+  .shot.narrow { max-width: 800px; }
+  .shot figcaption {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .shot .wide-hint { display: none; }
+  @media (max-width: 680px) {
+    .shot .wide-hint { display: inline; }
+  }
+
+  .funnel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 28px 0;
+  }
+  .funnel div {
+    background: var(--bg-elev);
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .funnel .v { font-size: 26px; font-weight: 600; color: var(--fg); letter-spacing: -0.02em; }
+  .funnel .l { font-size: 12.5px; color: var(--muted); }
+  .funnel .l b { color: var(--warn); font-weight: 500; }
+
+  /* the shared .prose has no side padding, so text touches the screen edge on phones */
+  .prose { padding: 0 clamp(20px, 5vw, 40px); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        曹德偉
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html#projects">作品</a></li>
+          <li><a href="about.html">關於</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="article-hero">
+    <div class="container-narrow">
+      <div class="meta-row">
+        <span class="meta-tag">公司作品</span>
+        <span>體感遊戲</span>
+        <span class="sep"></span>
+        <span>2023 &ndash; 現在</span>
+      </div>
+      <h1 class="article-title">體感遊戲系列：先做原型，再定版企劃</h1>
+      <p class="article-deck">
+        戴著六軸手環玩的體感遊戲。我是企劃，這兩年改成先用 AI 把原型做出來試玩，確定好玩，才把企劃書定版交給 RD。
+      </p>
+      <div class="stats-strip">
+        <div class="stat-cell"><span class="v">2 款</span><span class="l">已上線</span></div>
+        <div class="stat-cell"><span class="v">2 款</span><span class="l">開發中</span></div>
+        <div class="stat-cell"><span class="v">先玩</span><span class="l">原型驗證後才定版</span></div>
+        <div class="stat-cell"><span class="v">附交接</span><span class="l">實作對照與清單</span></div>
+      </div>
+    </div>
+    <div class="container-narrow">
+      <div class="tldr">
+        <div class="tldr-label">關於這頁</div>
+        <ul>
+          <li>這是公司的作品，所以這頁只寫做法，不放畫面、遊戲名稱和數值。</li>
+          <li>想看同一套做法放大到整款遊戲的樣子，可以看個人作品《暗潮商戰》。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <article>
+    <div class="prose">
+      <h2><span class="step-num">01</span> 以前：寫完規格，等程式做出來</h2>
+      <p>
+        體感遊戲好不好玩，很大一部分看手感：揮一下有沒有反應、判定寬不寬、難度爬得順不順。這些在規格書上寫得再清楚，還是要真的戴上手環玩才知道。
+      </p>
+      <p>
+        以前我會用 Figma 做互動原型，讓 UI 和程式看懂規格的意思。可是手感的問題，常常要等程式做完、大家試玩時才浮上來，這時候要改就比較貴了。
+      </p>
+
+      <h2><span class="step-num">02</span> 現在：企劃書和原型一起做</h2>
+      <p>
+        現在我用一套自己搭的 AI 流程，寫企劃書的同時把 Unity 原型做出來。每一站都是 AI 先做，我看過、決定好往哪走，它才繼續。
+      </p>
+    </div>
+    <div class="full-bleed">
+      <div class="stations">
+        <div class="station">
+          <div class="station-n">1</div>
+          <div>
+            <h3 class="station-t">寫企劃</h3>
+            <p class="station-b">核心玩法、關卡和難度、教學怎麼帶，先寫成第一版。</p>
+            <div class="station-gate"><span class="g">我決定</span> 這一版要驗證的是哪一件事。</div>
+          </div>
+        </div>
+        <div class="station">
+          <div class="station-n">2</div>
+          <div>
+            <h3 class="station-t">做原型</h3>
+            <p class="station-b">AI 照企劃在 Unity 裡把能玩的版本搭出來，美術先用佔位。</p>
+            <div class="station-gate"><span class="g">我決定</span> 範圍夠不夠小，能不能先玩到核心。</div>
+          </div>
+        </div>
+        <div class="station">
+          <div class="station-n">3</div>
+          <div>
+            <h3 class="station-t">戴上手環玩</h3>
+            <p class="station-b">接上手環，實際戴著玩，錄下試玩片段，檢查參數。</p>
+            <div class="station-gate"><span class="g">我決定</span> 手感對不對，要調參數還是回頭改玩法。</div>
+          </div>
+        </div>
+        <div class="station">
+          <div class="station-n">4</div>
+          <div>
+            <h3 class="station-t">定版企劃書</h3>
+            <p class="station-b">把試玩後確定的玩法、數值、美術需求和 UI 規格寫進企劃書。</p>
+            <div class="station-gate"><span class="g">我決定</span> 這一版可以交出去了。</div>
+          </div>
+        </div>
+        <div class="station">
+          <div class="station-n">5</div>
+          <div>
+            <h3 class="station-t">交給 RD</h3>
+            <p class="station-b">附上原型和正式實作的對照、交接清單，美術素材也照流程交接。</p>
+            <div class="station-gate"><span class="g">我確認</span> 實作和原型玩起來一樣。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h2><span class="step-num">03</span> 企劃書裡會有什麼</h2>
+      <p>
+        一份企劃書通常會有核心玩法、關卡與難度、美術素材、UI 規格、教學、開發總覽，最後是給 RD 的實作對照和交接清單。每次改版都留下版本紀錄，現在手上的企劃書都改過好幾版，有的已經到 v2.9。
+      </p>
+      <p>
+        其中一款雙人模式，就是先做原型、驗證過才把企劃書定版，後來也已經上線。
+      </p>
+
+      <h2><span class="step-num">04</span> 同一套做法，放大到一整款遊戲</h2>
+      <p>
+        在公司，這套做法用在一款遊戲或一個模式上。下班後，我用同樣的方式一個人做完了一整款遊戲：從規則、平衡模擬、3D 美術、介面，一路做到上線、看玩家數據。那就是《暗潮商戰》。
+      </p>
+    </div>
+  </article>
+
+  <section class="hiring">
+    <div class="hiring-inner">
+      <div class="hiring-eyebrow">如果你正在徵人 &middot; If you're hiring</div>
+      <p class="hiring-hook">
+        企劃書寫得再仔細，手感還是要玩了才知道。<br />
+        所以我習慣先把原型做出來，再把企劃書定版。
+      </p>
+      <p class="hiring-body">
+        我在遊戲公司待了四年多，做過動畫、企劃，也帶過平面組。現在我能自己把企劃做成能玩的原型，再交給團隊做成正式版。
+      </p>
+      <div class="hiring-pull">
+        如果你的團隊需要一個會自己做原型的遊戲企劃，歡迎找我聊。
+      </div>
+      <hr class="hiring-rule" />
+      <div class="hiring-contact">
+        <a href="mailto:zx2241384@gmail.com">zx2241384@gmail.com</a> &middot; 開放遠端 / 台北
+      </div>
+    </div>
+  </section>
+
+  <footer class="article-footer">
+    <div class="container-narrow footer-actions">
+      <a href="index.html">&larr; 回作品集</a>
+      <a class="primary" href="contrabay.html">下一個：暗潮商戰，66 天做到上線 &rarr;</a>
+    </div>
+  </footer>
+</body>
+</html>

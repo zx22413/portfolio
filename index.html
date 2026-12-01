@@ -4,7 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<title>曹德偉 — 用 AI 工作流把想法做成產品</title>
+<title>曹德偉 | 遊戲企劃，習慣先做出能玩的原型</title>
+<meta name="description" content="遊戲企劃曹德偉的作品集：一個人做到上線的策略遊戲《暗潮商戰》、公司體感遊戲的原型與企劃、Beat Slash。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -423,6 +424,19 @@
     .section-header { flex-direction: column; gap: 4px; }
     .footer-inner { flex-direction: column; align-items: flex-start; }
   }
+
+  /* ====== game designer homepage extras ====== */
+  .card-shot { display: block; margin: -4px -4px 8px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  .card-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 300ms ease; }
+  .card-shot:hover img { transform: scale(1.015); }
+  .card-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .card-cta-quiet { color: var(--muted); }
+  .card-cta-quiet:hover { color: var(--fg); }
+  .tools-intro { max-width: 640px; color: var(--fg-dim); font-size: 15px; line-height: 1.7; margin: 0 0 20px; }
+  .tools-row { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .tools-row a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); color: var(--fg); font-size: 14px; font-weight: 500; transition: border-color 120ms ease; }
+  .tools-row a:hover { border-color: var(--border-strong); }
+  .tools-row a span { color: var(--muted); font-size: 12.5px; font-weight: 400; }
 </style>
 </head>
 <body>
@@ -434,7 +448,7 @@
       </a>
       <nav>
         <ul>
-          <li><a href="#projects">專案</a></li>
+          <li><a href="#projects">作品</a></li>
           <li><a href="about.html">關於</a></li>
         </ul>
       </nav>
@@ -446,15 +460,15 @@
       <div class="container">
         <span class="hero-eyebrow">
           <span class="pulse"></span>
-          一個人 &middot; 用 AI 工作流 &middot; 做出 4 個跨領域 demo
+          遊戲企劃 &middot; 遊戲公司四年多 &middot; 自己做原型
         </span>
-        <h1 class="headline">我用 AI 工作流，把想法快速做成<em>能動的產品</em>。</h1>
+        <h1 class="headline">我設計遊戲，也習慣先把它做成<em>能玩的原型</em>。</h1>
         <p class="subhead">
-          我不是傳統工程師出身。但同一套以 AI 為核心的工作流，讓我一個人就能把不同領域的想法做成可以實際操作的 demo——<strong>AI 知識系統、會議記錄產品、體感遊戲、公司內容自動化</strong>。動手做、快速驗證概念，是我跟多數產品經理最大的不同。
+          我在遊戲公司從 3D 動畫師做到企劃。現在寫企劃書時，我會用 AI 把原型一起做出來，自己玩過、確定好玩，才交給團隊。今年我也一個人做完一款上線的策略遊戲，<strong>《暗潮商戰》</strong>。
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#projects">
-            看四個 demo <span class="arrow">&rarr;</span>
+            看作品 <span class="arrow">&rarr;</span>
           </a>
           <a class="btn btn-secondary" href="about.html">
             關於我 <span class="arrow">&rarr;</span>
@@ -467,80 +481,83 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-label">01 &mdash; 四個 demo</div>
-            <h2 class="section-title">同一套工作流，做出來的四件不同的東西</h2>
+            <div class="section-label">01 &mdash; 作品</div>
+            <h2 class="section-title">三款遊戲，從企劃一路做到能玩</h2>
           </div>
         </div>
 
         <div class="grid-projects">
-          <article class="card">
+          <article class="card card-flagship">
+            <a class="card-shot" href="contrabay.html">
+              <img src="assets/contrabay/hero.jpg" alt="暗潮商戰的 3D 桌面：船駛進黑市所在的巴扎港" width="1600" height="900" />
+            </a>
             <div class="card-meta">
-              <span class="card-index">01 / 上線中 · 每天自動跑</span>
+              <span class="card-index">01 / 個人作品 · 已上線</span>
+              <span class="card-flag">最新</span>
             </div>
-            <h3 class="card-title">Brain &mdash; 自己會跑的 AI 知識系統</h3>
-            <p class="card-desc">「我收藏一堆東西卻從不回看；而我自己做的自動化老是要靠我手動推。我想要一個不依賴我、自己會跑的系統。」</p>
-            <p style="font-size:13.5px;color:var(--muted);margin:0;">收集 → 整理 → 摘要 → 搜尋 → 跨對話記憶全自動，部署上雲、每天自己產日報週報。</p>
+            <h3 class="card-title">暗潮商戰 Contrabay：四人航運與黑市博弈</h3>
+            <p class="card-desc">66 天，一個人帶著 AI 把規則、平衡、3D 美術、介面和連線做到上線。網頁打開就能玩，人不夠由 Bot 補位。</p>
             <div class="tags">
-              <span class="tag">個人痛點出發</span>
-              <span class="tag">一人開發</span>
-              <span class="tag">持續運行</span>
+              <span class="tag">系統設計</span>
+              <span class="tag">Bot 平衡模擬</span>
+              <span class="tag">Blender 3D</span>
+              <span class="tag">UI 與演出</span>
+              <span class="tag">上線數據</span>
             </div>
-            <a class="card-cta" href="brain.html">看它怎麼運作 <span class="arrow">&rarr;</span></a>
+            <div class="card-links">
+              <a class="card-cta" href="contrabay.html">看設計過程 <span class="arrow">&rarr;</span></a>
+              <a class="card-cta card-cta-quiet" href="https://contrabay.lbdog.uk" target="_blank" rel="noopener">直接玩 &#x2197;</a>
+            </div>
           </article>
 
           <article class="card">
             <div class="card-meta">
-              <span class="card-index">02 / 產品 demo</span>
+              <span class="card-index">02 / 公司作品 · 兩款已上線</span>
             </div>
-            <h3 class="card-title">Meeting Notes &mdash; 開完會 3 分鐘出記錄</h3>
-            <p class="card-desc">「開完會還要花時間整理記錄、再貼到群組——這段我每週都在重複，所以乾脆把它做成一鍵就好的產品。」</p>
-            <p style="font-size:13.5px;color:var(--muted);margin:0;">上傳音檔或逐字稿，自動產出結構化記錄 + 可直接貼到 LINE 的摘要。</p>
+            <h3 class="card-title">體感遊戲系列：先做原型，再定版企劃</h3>
+            <p class="card-desc">替戴手環玩的體感遊戲寫企劃書。我會先用 AI 把原型做出來試玩，確定好玩才定版，附上實作對照交給 RD。</p>
             <div class="tags">
-              <span class="tag">真實重複痛點</span>
-              <span class="tag">可上線產品</span>
-              <span class="tag">多人可用</span>
+              <span class="tag">企劃書</span>
+              <span class="tag">Unity 原型</span>
+              <span class="tag">RD 交接</span>
             </div>
-            <a class="card-cta" href="meeting-note.html">看怎麼運作 <span class="arrow">&rarr;</span></a>
+            <a class="card-cta" href="motion-games.html">看做法 <span class="arrow">&rarr;</span></a>
           </article>
 
           <article class="card">
             <div class="card-meta">
-              <span class="card-index">03 / 互動原型</span>
+              <span class="card-index">03 / 個人原型</span>
             </div>
-            <h3 class="card-title">Beat Slash &mdash; 戴上裝置就能玩</h3>
-            <p class="card-desc">「我想知道：用 AI 工作流，我能多快把一個抽象構想，變成大家摸得到、能一起玩的真東西？」</p>
-            <p style="font-size:13.5px;color:var(--muted);margin:0;">從調研到可玩 demo，一個人幾天做出「拿起裝置揮砍節奏」的體感遊戲。</p>
+            <h3 class="card-title">Beat Slash：戴上手環就能玩的節奏揮砍</h3>
+            <p class="card-desc">想知道「揮手砍音符」好不好玩，只能做出來試。一個人大約一週，從調研做到戴著手環可以玩。</p>
             <div class="tags">
-              <span class="tag">快速驗證</span>
-              <span class="tag">從零到可玩</span>
-              <span class="tag">幾天完成</span>
+              <span class="tag">體感</span>
+              <span class="tag">快速原型</span>
+              <span class="tag">六軸手環</span>
             </div>
             <a class="card-cta" href="beat-slash.html">看開發過程 <span class="arrow">&rarr;</span></a>
           </article>
-
-          <article class="card">
-            <div class="card-meta">
-              <span class="card-index">04 / 公司營運場景</span>
-            </div>
-            <h3 class="card-title">把 AI 工作流導入公司營運</h3>
-            <p class="card-desc">「公司每天有大量重複的營運瑣事——開會記錄、資料整理、內容產製。我想把這些交給我設計的 AI 工作流，讓人只留下來做判斷。」</p>
-            <p style="font-size:13.5px;color:var(--muted);margin:0;">我設計的 agent 工作流已在公司真實營運裡跑，例如「錄音 → 自動產會議記錄 → 存進公司知識庫」就是其中一條。</p>
-            <div class="tags">
-              <span class="tag">真實營運導入</span>
-              <span class="tag">agent 工作流</span>
-              <span class="tag">人只做判斷</span>
-            </div>
-            <a class="card-cta" href="jacfitness.html">了解更多 <span class="arrow">&rarr;</span></a>
-          </article>
         </div>
+      </div>
+    </section>
 
-        <div class="building">
-          <span class="building-icon">&#128049;</span>
-          <span class="building-text">
-            <strong>目前在做：</strong> <em>Bibo &mdash; 陪伴 AI 助理</em>
-          </span>
-          <span class="phase-pill">Phase 1</span>
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-label">02 &mdash; 工具</div>
+            <h2 class="section-title">我怎麼一個人做原型</h2>
+          </div>
         </div>
+        <p class="tools-intro">
+          能一個人把企劃做成原型，靠的是一套自己搭的 AI 工作流。這些是過程中做出來的工具，也都還在用。
+        </p>
+        <ul class="tools-row">
+          <li><a href="brain.html">Brain<span>自己會整理的知識庫</span></a></li>
+          <li><a href="oss.html">開源工具<span>4 個發佈到 PyPI</span></a></li>
+          <li><a href="meeting-note.html">Meeting Notes<span>會議記錄產品</span></a></li>
+          <li><a href="jacfitness.html">公司的 AI 工作流<span>會議、設計稿、文件</span></a></li>
+        </ul>
       </div>
     </section>
   </main>
