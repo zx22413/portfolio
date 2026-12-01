@@ -25,7 +25,17 @@ Source for [lbdog.uk](https://lbdog.uk) — Tsao De-Wei (曹德偉) 的個人 po
 
 ## 部署
 
-Static HTML，沒有 build step。透過 Cloudflare Pages 從 `main` branch 自動部署。
+Static HTML，沒有 build step。Cloudflare Pages 專案 `portfolio`（綁 `lbdog.uk`）是**直接上傳**的，沒有接 GitHub，所以 `git push` 不會更新網站，推完還要手動上傳一次。
+
+先 commit，再從 commit 匯出乾淨的檔案上傳（不會帶到 `.git` 和被忽略的大檔）：
+
+```bash
+rm -rf /tmp/portfolio-export && mkdir /tmp/portfolio-export
+git archive HEAD | tar -x -C /tmp/portfolio-export
+npx wrangler pages deploy /tmp/portfolio-export --project-name portfolio --branch main --commit-hash $(git rev-parse --short HEAD)
+```
+
+`--branch main` 才會部署到 Production。上傳後用 `npx wrangler pages deployment list --project-name portfolio` 確認，或直接開 <https://lbdog.uk> 看。
 
 ## 本機預覽
 
