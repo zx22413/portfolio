@@ -725,6 +725,11 @@
 
   /* the shared .prose has no side padding, so text touches the screen edge on phones */
   .prose { padding: 0 clamp(20px, 5vw, 40px); }
+
+  .prose .role-h { font-family: var(--font-sans); font-size: 17px; font-weight: 600; color: var(--fg); margin: 1.6em 0 0.4em; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .prose .role-h span { font-family: var(--font-mono); font-size: 12.5px; font-weight: 400; color: var(--muted); }
+  .prose ul { padding-left: 1.2em; margin: 0 0 1em; }
+  .prose li { margin: 0.35em 0; }
 </style>
 </head>
 <body>
@@ -766,7 +771,7 @@
       <div class="tldr">
         <div class="tldr-label">關於這頁</div>
         <ul>
-          <li>這是公司的作品，所以這頁只寫做法，不放畫面、遊戲名稱和數值。</li>
+          <li>這是公司的作品，所以這頁只寫我做了什麼、怎麼做，不放畫面、開發中的遊戲名稱和數值。</li>
           <li>想看同一套做法放大到整款遊戲的樣子，可以看個人作品《暗潮商戰》。</li>
         </ul>
       </div>
@@ -775,7 +780,36 @@
 
   <article>
     <div class="prose">
-      <h2><span class="step-num">01</span> 以前：寫完規格，等程式做出來</h2>
+      <h2><span class="step-num">01</span> 我在公司做了什麼</h2>
+      <p>
+        我在同一間遊戲公司待了四年多，換過四個位置。
+      </p>
+      <h3 class="role-h">專案企劃<span>2025 &ndash; 現在</span></h3>
+      <ul>
+        <li>負責體感遊戲系列的企劃與推進，跟 RD、美術、QA、硬體一起做，團隊約 9～12 人。</li>
+        <li>寫新遊戲的企劃書，用 AI 做 Unity 原型試玩，驗證過才定版交給 RD。目前兩款上線、兩款開發中。</li>
+        <li>規劃新系列的 MVP、寫提案，拆出核心功能和開發節奏。</li>
+        <li>評估硬體方向，比較接 Meta Quest SDK 和自製控制器的成本與體驗，寫成報告。</li>
+        <li>把 Claude Code 接進企劃流程，自動產出 PRD 初稿、會議記錄和規格文件。</li>
+        <li>用 Notion 建跨部門的任務看板，統一文件的命名和版本規則，導入 Figma 共用原型區。</li>
+      </ul>
+      <h3 class="role-h">遊戲企劃<span>2023 &ndash; 2025</span></h3>
+      <ul>
+        <li>設計體感遊戲的核心玩法，包括棒球、冰壺、網球、高爾夫。</li>
+        <li>用 Figma 做互動原型，讓 UI 和 RD 看懂規格的意思。</li>
+        <li>建立企劃文件的版本控制和決策紀錄，減少需求改來改去造成的返工。</li>
+      </ul>
+      <h3 class="role-h">平面組組長（兼任）<span>2024 &ndash; 2025</span></h3>
+      <ul>
+        <li>帶 4 人的視覺團隊，負責原型的設計流程、視覺審稿和跨組對接。</li>
+        <li>替組內訂 Git 的工作規則，讓檔案版本有地方管。</li>
+      </ul>
+      <h3 class="role-h">3D 動畫師<span>2022 &ndash; 2023</span></h3>
+      <ul>
+        <li>用 MAYA、After Effects、Unity 做遊戲內的 3D 動畫。</li>
+      </ul>
+
+      <h2><span class="step-num">02</span> 以前：寫完規格，等程式做出來</h2>
       <p>
         體感遊戲好不好玩，很大一部分看手感：揮一下有沒有反應、判定寬不寬、難度爬得順不順。這些在規格書上寫得再清楚，還是要真的戴上手環玩才知道。
       </p>
@@ -783,7 +817,7 @@
         以前我會用 Figma 做互動原型，讓 UI 和程式看懂規格的意思。可是手感的問題，常常要等程式做完、大家試玩時才浮上來，這時候要改就比較貴了。
       </p>
 
-      <h2><span class="step-num">02</span> 現在：企劃書和原型一起做</h2>
+      <h2><span class="step-num">03</span> 現在：企劃書和原型一起做</h2>
       <p>
         現在我用一套自己搭的 AI 流程，寫企劃書的同時把 Unity 原型做出來。每一站都是 AI 先做，我看過、決定好往哪走，它才繼續。
       </p>
@@ -834,7 +868,7 @@
     </div>
 
     <div class="prose">
-      <h2><span class="step-num">03</span> 企劃書裡會有什麼</h2>
+      <h2><span class="step-num">04</span> 企劃書裡會有什麼</h2>
       <p>
         一份企劃書通常會有核心玩法、關卡與難度、美術素材、UI 規格、教學、開發總覽，最後是給 RD 的實作對照和交接清單。每次改版都留下版本紀錄，現在手上的企劃書都改過好幾版，有的已經到 v2.9。
       </p>
@@ -842,7 +876,7 @@
         其中一款雙人模式，就是先做原型、驗證過才把企劃書定版，後來也已經上線。
       </p>
 
-      <h2><span class="step-num">04</span> 同一套做法，放大到一整款遊戲</h2>
+      <h2><span class="step-num">05</span> 同一套做法，放大到一整款遊戲</h2>
       <p>
         在公司，這套做法用在一款遊戲或一個模式上。下班後，我用同樣的方式一個人做完了一整款遊戲：從規則、平衡模擬、3D 美術、介面，一路做到上線、看玩家數據。那就是《暗潮商戰》。
       </p>
